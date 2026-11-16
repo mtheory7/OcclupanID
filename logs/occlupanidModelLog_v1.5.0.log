@@ -877,3 +877,271 @@ predictions (OutputLayer)                 512,12     6,156         W:{512,12}, b
 23:36:21.369 [main] INFO  org.deeplearning4j.optimize.listeners.ScoreIterationListener - Score at iteration 2250 is 0.032533153891563416
 23:37:12.102 [main] INFO  com.mtheory7.listener.ProgressEpochListener - 17.0% complete - Hours remaining to max epoch (est): 2.9753954 - Average epoch duration: 2.1508884 minutes
 23:37:12.104 [main] INFO  org.deeplearning4j.earlystopping.trainer.BaseEarlyStoppingTrainer - Completed training epoch 16
+23:37:49.678 [main] INFO  org.deeplearning4j.earlystopping.trainer.BaseEarlyStoppingTrainer - Score at epoch 16: 0.1471609302814007
+23:37:54.001 [main] INFO  org.deeplearning4j.optimize.listeners.ScoreIterationListener - Score at iteration 2300 is 0.011320591904222965
+23:39:14.913 [main] INFO  org.deeplearning4j.optimize.listeners.ScoreIterationListener - Score at iteration 2350 is 0.07217350602149963
+23:40:10.433 [main] INFO  org.deeplearning4j.optimize.listeners.ScoreIterationListener - Score at iteration 2400 is 0.0826263427734375
+23:40:35.643 [main] INFO  com.mtheory7.listener.ProgressEpochListener - 18.0% complete - Hours remaining to max epoch (est): 3.0338054 - Average epoch duration: 2.2198572 minutes
+23:40:35.644 [main] INFO  org.deeplearning4j.earlystopping.trainer.BaseEarlyStoppingTrainer - Completed training epoch 17
+23:40:51.807 [main] INFO  org.deeplearning4j.earlystopping.trainer.BaseEarlyStoppingTrainer - Score at epoch 17: 0.05362935953821256
+23:41:18.705 [main] INFO  org.deeplearning4j.optimize.listeners.ScoreIterationListener - Score at iteration 2450 is 0.010729681700468063
+23:42:00.466 [main] INFO  org.deeplearning4j.optimize.listeners.ScoreIterationListener - Score at iteration 2500 is 0.013947603292763233
+23:42:40.100 [main] INFO  org.deeplearning4j.optimize.listeners.ScoreIterationListener - Score at iteration 2550 is 0.001060362672433257
+23:42:50.471 [main] INFO  com.mtheory7.listener.ProgressEpochListener - 19.0% complete - Hours remaining to max epoch (est): 2.9987452 - Average epoch duration: 2.221293 minutes
+23:42:50.471 [main] INFO  org.deeplearning4j.earlystopping.trainer.BaseEarlyStoppingTrainer - Completed training epoch 18
+23:43:04.370 [main] INFO  org.deeplearning4j.earlystopping.trainer.BaseEarlyStoppingTrainer - New best model: score = 0.02619707022155227, epoch = 18 (previous: score = 0.031884991682694715, epoch = 15)
+23:43:30.667 [main] INFO  org.deeplearning4j.optimize.listeners.ScoreIterationListener - Score at iteration 2600 is 3.823076549451798E-4
+23:44:08.732 [main] INFO  org.deeplearning4j.optimize.listeners.ScoreIterationListener - Score at iteration 2650 is 4.34363610111177E-5
+23:44:42.620 [main] INFO  com.mtheory7.listener.ProgressEpochListener - 20.0% complete - Hours remaining to max epoch (est): 2.9382482 - Average epoch duration: 2.2036858 minutes
+23:44:42.620 [main] INFO  org.deeplearning4j.earlystopping.trainer.BaseEarlyStoppingTrainer - Completed training epoch 19
+23:44:57.479 [main] INFO  org.deeplearning4j.earlystopping.trainer.BaseEarlyStoppingTrainer - Score at epoch 19: 0.03295643155420199
+23:44:58.330 [main] INFO  org.deeplearning4j.optimize.listeners.ScoreIterationListener - Score at iteration 2700 is 0.004344040062278509
+23:45:37.100 [main] INFO  org.deeplearning4j.optimize.listeners.ScoreIterationListener - Score at iteration 2750 is 5.947077297605574E-4
+23:46:27.976 [main] INFO  org.deeplearning4j.optimize.listeners.ScoreIterationListener - Score at iteration 2800 is 0.015947895124554634
+23:46:58.472 [main] INFO  com.mtheory7.listener.ProgressEpochListener - 21.0% complete - Hours remaining to max epoch (est): 2.905315 - Average epoch duration: 2.2065682 minutes
+23:46:58.472 [main] INFO  org.deeplearning4j.earlystopping.trainer.BaseEarlyStoppingTrainer - Completed training epoch 20
+23:47:14.681 [main] INFO  org.deeplearning4j.earlystopping.trainer.BaseEarlyStoppingTrainer - Score at epoch 20: 0.03907980105806625
+23:47:29.105 [main] INFO  org.deeplearning4j.optimize.listeners.ScoreIterationListener - Score at iteration 2850 is 0.0022417933214455843
+23:48:19.673 [main] INFO  org.deeplearning4j.optimize.listeners.ScoreIterationListener - Score at iteration 2900 is 0.03391612693667412
+23:48:59.630 [main] INFO  org.deeplearning4j.optimize.listeners.ScoreIterationListener - Score at iteration 2950 is 0.00528355548158288
+23:49:12.978 [main] INFO  com.mtheory7.listener.ProgressEpochListener - 22.0% complete - Hours remaining to max epoch (est): 2.8706176 - Average epoch duration: 2.2081676 minutes
+23:49:12.980 [main] INFO  org.deeplearning4j.earlystopping.trainer.BaseEarlyStoppingTrainer - Completed training epoch 21
+23:49:28.675 [main] INFO  org.deeplearning4j.earlystopping.trainer.BaseEarlyStoppingTrainer - Score at epoch 21: 0.19952363561567635
+23:49:53.807 [main] INFO  org.deeplearning4j.optimize.listeners.ScoreIterationListener - Score at iteration 3000 is 8.886732975952327E-4
+23:50:32.924 [main] INFO  org.deeplearning4j.optimize.listeners.ScoreIterationListener - Score at iteration 3050 is 1.302039745496586E-4
+23:51:09.242 [main] INFO  org.deeplearning4j.optimize.listeners.ScoreIterationListener - Score at iteration 3100 is 5.950917839072645E-4
+23:51:12.207 [main] INFO  com.mtheory7.listener.ProgressEpochListener - 23.0% complete - Hours remaining to max epoch (est): 2.821483 - Average epoch duration: 2.198558 minutes
+23:51:12.207 [main] INFO  org.deeplearning4j.earlystopping.trainer.BaseEarlyStoppingTrainer - Completed training epoch 22
+23:51:27.299 [main] INFO  org.deeplearning4j.earlystopping.trainer.BaseEarlyStoppingTrainer - New best model: score = 0.023063254841302852, epoch = 22 (previous: score = 0.02619707022155227, epoch = 18)
+23:52:09.072 [main] INFO  org.deeplearning4j.optimize.listeners.ScoreIterationListener - Score at iteration 3150 is 0.0018217748729512095
+23:52:47.962 [main] INFO  org.deeplearning4j.optimize.listeners.ScoreIterationListener - Score at iteration 3200 is 9.351875633001328E-5
+23:53:15.609 [main] INFO  com.mtheory7.listener.ProgressEpochListener - 24.0% complete - Hours remaining to max epoch (est): 2.7773542 - Average epoch duration: 2.192648 minutes
+23:53:15.611 [main] INFO  org.deeplearning4j.earlystopping.trainer.BaseEarlyStoppingTrainer - Completed training epoch 23
+23:53:30.702 [main] INFO  org.deeplearning4j.earlystopping.trainer.BaseEarlyStoppingTrainer - New best model: score = 0.01870641868232907, epoch = 23 (previous: score = 0.023063254841302852, epoch = 22)
+23:53:39.386 [main] INFO  org.deeplearning4j.optimize.listeners.ScoreIterationListener - Score at iteration 3250 is 3.118637832812965E-4
+23:54:16.831 [main] INFO  org.deeplearning4j.optimize.listeners.ScoreIterationListener - Score at iteration 3300 is 3.134704602416605E-4
+23:54:57.437 [main] INFO  org.deeplearning4j.optimize.listeners.ScoreIterationListener - Score at iteration 3350 is 0.003578250529244542
+23:55:14.767 [main] INFO  com.mtheory7.listener.ProgressEpochListener - 25.0% complete - Hours remaining to max epoch (est): 2.730475 - Average epoch duration: 2.18438 minutes
+23:55:14.768 [main] INFO  org.deeplearning4j.earlystopping.trainer.BaseEarlyStoppingTrainer - Completed training epoch 24
+23:55:30.879 [main] INFO  org.deeplearning4j.earlystopping.trainer.BaseEarlyStoppingTrainer - Score at epoch 24: 0.02832552756328823
+23:55:50.781 [main] INFO  org.deeplearning4j.optimize.listeners.ScoreIterationListener - Score at iteration 3400 is 2.3697489814367145E-4
+23:56:32.874 [main] INFO  org.deeplearning4j.optimize.listeners.ScoreIterationListener - Score at iteration 3450 is 2.5537863257341087E-4
+23:57:13.004 [main] INFO  org.deeplearning4j.optimize.listeners.ScoreIterationListener - Score at iteration 3500 is 1.9035013974644244E-4
+23:57:20.818 [main] INFO  com.mtheory7.listener.ProgressEpochListener - 26.0% complete - Hours remaining to max epoch (est): 2.6901064 - Average epoch duration: 2.1811674 minutes
+23:57:20.818 [main] INFO  org.deeplearning4j.earlystopping.trainer.BaseEarlyStoppingTrainer - Completed training epoch 25
+23:57:36.530 [main] INFO  org.deeplearning4j.earlystopping.trainer.BaseEarlyStoppingTrainer - Score at epoch 25: 0.0315607245959307
+23:58:08.904 [main] INFO  org.deeplearning4j.optimize.listeners.ScoreIterationListener - Score at iteration 3550 is 8.968004258349538E-4
+23:58:50.727 [main] INFO  org.deeplearning4j.optimize.listeners.ScoreIterationListener - Score at iteration 3600 is 0.001393618294969201
+23:59:29.099 [main] INFO  com.mtheory7.listener.ProgressEpochListener - 27.000002% complete - Hours remaining to max epoch (est): 2.6518092 - Average epoch duration: 2.179569 minutes
+23:59:29.100 [main] INFO  org.deeplearning4j.earlystopping.trainer.BaseEarlyStoppingTrainer - Completed training epoch 26
+23:59:43.956 [main] INFO  org.deeplearning4j.earlystopping.trainer.BaseEarlyStoppingTrainer - Score at epoch 26: 0.056884676084469434
+23:59:48.140 [main] INFO  org.deeplearning4j.optimize.listeners.ScoreIterationListener - Score at iteration 3650 is 2.7969820075668395E-4
+00:00:33.140 [main] INFO  org.deeplearning4j.optimize.listeners.ScoreIterationListener - Score at iteration 3700 is 0.0035441031213849783
+00:01:15.499 [main] INFO  org.deeplearning4j.optimize.listeners.ScoreIterationListener - Score at iteration 3750 is 6.469065556302667E-4
+00:01:42.395 [main] INFO  com.mtheory7.listener.ProgressEpochListener - 28.0% complete - Hours remaining to max epoch (est): 2.617284 - Average epoch duration: 2.18107 minutes
+00:01:42.395 [main] INFO  org.deeplearning4j.earlystopping.trainer.BaseEarlyStoppingTrainer - Completed training epoch 27
+00:01:58.110 [main] INFO  org.deeplearning4j.earlystopping.trainer.BaseEarlyStoppingTrainer - Score at epoch 27: 0.07783352131233667
+00:02:16.358 [main] INFO  org.deeplearning4j.optimize.listeners.ScoreIterationListener - Score at iteration 3800 is 0.03311239555478096
+00:02:59.556 [main] INFO  org.deeplearning4j.optimize.listeners.ScoreIterationListener - Score at iteration 3850 is 0.005897026043385267
+00:03:39.755 [main] INFO  org.deeplearning4j.optimize.listeners.ScoreIterationListener - Score at iteration 3900 is 1.1787773837568238E-4
+00:03:51.097 [main] INFO  com.mtheory7.listener.ProgressEpochListener - 29.0% complete - Hours remaining to max epoch (est): 2.579463 - Average epoch duration: 2.1798277 minutes
+00:03:51.097 [main] INFO  org.deeplearning4j.earlystopping.trainer.BaseEarlyStoppingTrainer - Completed training epoch 28
+00:04:07.054 [main] INFO  org.deeplearning4j.earlystopping.trainer.BaseEarlyStoppingTrainer - Score at epoch 28: 0.027560769870462645
+00:04:43.377 [main] INFO  org.deeplearning4j.optimize.listeners.ScoreIterationListener - Score at iteration 3950 is 0.14086182415485382
+00:05:30.211 [main] INFO  org.deeplearning4j.optimize.listeners.ScoreIterationListener - Score at iteration 4000 is 0.0032601095736026764
+00:06:15.885 [main] INFO  com.mtheory7.listener.ProgressEpochListener - 30.000002% complete - Hours remaining to max epoch (est): 2.5522046 - Average epoch duration: 2.187604 minutes
+00:06:15.886 [main] INFO  org.deeplearning4j.earlystopping.trainer.BaseEarlyStoppingTrainer - Completed training epoch 29
+00:06:31.373 [main] INFO  org.deeplearning4j.earlystopping.trainer.BaseEarlyStoppingTrainer - Score at epoch 29: 0.02583645035416953
+00:06:32.180 [main] INFO  org.deeplearning4j.optimize.listeners.ScoreIterationListener - Score at iteration 4050 is 2.1111007663421333E-4
+00:07:17.641 [main] INFO  org.deeplearning4j.optimize.listeners.ScoreIterationListener - Score at iteration 4100 is 0.01431999821215868
+00:08:00.161 [main] INFO  org.deeplearning4j.optimize.listeners.ScoreIterationListener - Score at iteration 4150 is 0.0868271142244339
+00:08:35.137 [main] INFO  com.mtheory7.listener.ProgressEpochListener - 31.0% complete - Hours remaining to max epoch (est): 2.520688 - Average epoch duration: 2.1919026 minutes
+00:08:35.138 [main] INFO  org.deeplearning4j.earlystopping.trainer.BaseEarlyStoppingTrainer - Completed training epoch 30
+00:08:58.225 [main] INFO  org.deeplearning4j.earlystopping.trainer.BaseEarlyStoppingTrainer - New best model: score = 0.015207752544640445, epoch = 30 (previous: score = 0.01870641868232907, epoch = 23)
+00:09:11.377 [main] INFO  org.deeplearning4j.optimize.listeners.ScoreIterationListener - Score at iteration 4200 is 7.428095559589565E-4
+00:10:02.147 [main] INFO  org.deeplearning4j.optimize.listeners.ScoreIterationListener - Score at iteration 4250 is 0.001658193301409483
+00:10:52.013 [main] INFO  org.deeplearning4j.optimize.listeners.ScoreIterationListener - Score at iteration 4300 is 5.7476463553030044E-5
+00:11:12.133 [main] INFO  com.mtheory7.listener.ProgressEpochListener - 32.0% complete - Hours remaining to max epoch (est): 2.499199 - Average epoch duration: 2.2051756 minutes
+00:11:12.134 [main] INFO  org.deeplearning4j.earlystopping.trainer.BaseEarlyStoppingTrainer - Completed training epoch 31
+00:11:32.311 [main] INFO  org.deeplearning4j.earlystopping.trainer.BaseEarlyStoppingTrainer - New best model: score = 0.008275040547572922, epoch = 31 (previous: score = 0.015207752544640445, epoch = 30)
+00:12:22.968 [main] INFO  org.deeplearning4j.optimize.listeners.ScoreIterationListener - Score at iteration 4350 is 0.0038435214664787054
+00:13:10.662 [main] INFO  org.deeplearning4j.optimize.listeners.ScoreIterationListener - Score at iteration 4400 is 7.38592236302793E-4
+00:13:50.313 [main] INFO  org.deeplearning4j.optimize.listeners.ScoreIterationListener - Score at iteration 4450 is 5.866998108103871E-4
+00:13:53.678 [main] INFO  com.mtheory7.listener.ProgressEpochListener - 33.0% complete - Hours remaining to max epoch (est): 2.4789333 - Average epoch duration: 2.2199404 minutes
+00:13:53.678 [main] INFO  org.deeplearning4j.earlystopping.trainer.BaseEarlyStoppingTrainer - Completed training epoch 32
+00:14:09.862 [main] INFO  org.deeplearning4j.earlystopping.trainer.BaseEarlyStoppingTrainer - Score at epoch 32: 0.009279370939768859
+00:14:46.728 [main] INFO  org.deeplearning4j.optimize.listeners.ScoreIterationListener - Score at iteration 4500 is 0.0014579808339476585
+00:15:27.276 [main] INFO  org.deeplearning4j.optimize.listeners.ScoreIterationListener - Score at iteration 4550 is 1.6919457993935794E-4
+00:15:54.214 [main] INFO  com.mtheory7.listener.ProgressEpochListener - 34.0% complete - Hours remaining to max epoch (est): 2.4351072 - Average epoch duration: 2.213734 minutes
+00:15:54.214 [main] INFO  org.deeplearning4j.earlystopping.trainer.BaseEarlyStoppingTrainer - Completed training epoch 33
+00:16:10.040 [main] INFO  org.deeplearning4j.earlystopping.trainer.BaseEarlyStoppingTrainer - New best model: score = 0.00763946991103555, epoch = 33 (previous: score = 0.008275040547572922, epoch = 31)
+00:16:21.592 [main] INFO  org.deeplearning4j.optimize.listeners.ScoreIterationListener - Score at iteration 4600 is 0.0016224173596128821
+00:17:14.905 [main] INFO  org.deeplearning4j.optimize.listeners.ScoreIterationListener - Score at iteration 4650 is 0.00468934141099453
+00:17:56.495 [main] INFO  org.deeplearning4j.optimize.listeners.ScoreIterationListener - Score at iteration 4700 is 0.03595868870615959
+00:18:14.575 [main] INFO  com.mtheory7.listener.ProgressEpochListener - 35.0% complete - Hours remaining to max epoch (est): 2.4020996 - Average epoch duration: 2.2173228 minutes
+00:18:14.576 [main] INFO  org.deeplearning4j.earlystopping.trainer.BaseEarlyStoppingTrainer - Completed training epoch 34
+00:18:30.282 [main] INFO  org.deeplearning4j.earlystopping.trainer.BaseEarlyStoppingTrainer - Score at epoch 34: 0.03964138378414835
+00:18:51.166 [main] INFO  org.deeplearning4j.optimize.listeners.ScoreIterationListener - Score at iteration 4750 is 0.0035797907039523125
+00:19:36.005 [main] INFO  org.deeplearning4j.optimize.listeners.ScoreIterationListener - Score at iteration 4800 is 0.0011467625154182315
+00:20:11.366 [main] INFO  org.deeplearning4j.optimize.listeners.ScoreIterationListener - Score at iteration 4850 is 0.002856598701328039
+00:20:17.793 [main] INFO  com.mtheory7.listener.ProgressEpochListener - 36.0% complete - Hours remaining to max epoch (est): 2.3602948 - Average epoch duration: 2.2127764 minutes
+00:20:17.793 [main] INFO  org.deeplearning4j.earlystopping.trainer.BaseEarlyStoppingTrainer - Completed training epoch 35
+00:20:34.020 [main] INFO  org.deeplearning4j.earlystopping.trainer.BaseEarlyStoppingTrainer - Score at epoch 35: 0.07139606550125385
+00:21:10.867 [main] INFO  org.deeplearning4j.optimize.listeners.ScoreIterationListener - Score at iteration 4900 is 0.002684373175725341
+00:21:53.863 [main] INFO  org.deeplearning4j.optimize.listeners.ScoreIterationListener - Score at iteration 4950 is 0.0017211250960826874
+00:22:33.147 [main] INFO  com.mtheory7.listener.ProgressEpochListener - 37.0% complete - Hours remaining to max epoch (est): 2.324639 - Average epoch duration: 2.2139418 minutes
+00:22:33.149 [main] INFO  org.deeplearning4j.earlystopping.trainer.BaseEarlyStoppingTrainer - Completed training epoch 36
+00:22:49.454 [main] INFO  org.deeplearning4j.earlystopping.trainer.BaseEarlyStoppingTrainer - Score at epoch 36: 0.06113865002674541
+00:22:54.026 [main] INFO  org.deeplearning4j.optimize.listeners.ScoreIterationListener - Score at iteration 5000 is 0.050408512353897095
+00:23:35.084 [main] INFO  org.deeplearning4j.optimize.listeners.ScoreIterationListener - Score at iteration 5050 is 0.0010321056470274925
+00:24:15.673 [main] INFO  org.deeplearning4j.optimize.listeners.ScoreIterationListener - Score at iteration 5100 is 8.819811628200114E-4
+00:24:40.269 [main] INFO  com.mtheory7.listener.ProgressEpochListener - 38.0% complete - Hours remaining to max epoch (est): 2.285149 - Average epoch duration: 2.2114346 minutes
+00:24:40.270 [main] INFO  org.deeplearning4j.earlystopping.trainer.BaseEarlyStoppingTrainer - Completed training epoch 37
+00:24:55.768 [main] INFO  org.deeplearning4j.earlystopping.trainer.BaseEarlyStoppingTrainer - Score at epoch 37: 0.04388349136671034
+00:25:16.921 [main] INFO  org.deeplearning4j.optimize.listeners.ScoreIterationListener - Score at iteration 5150 is 0.007863756269216537
+00:26:00.511 [main] INFO  org.deeplearning4j.optimize.listeners.ScoreIterationListener - Score at iteration 5200 is 2.0424310059752315E-4
+00:26:37.552 [main] INFO  org.deeplearning4j.optimize.listeners.ScoreIterationListener - Score at iteration 5250 is 3.21179541060701E-4
+00:26:47.722 [main] INFO  com.mtheory7.listener.ProgressEpochListener - 39.0% complete - Hours remaining to max epoch (est): 2.2460186 - Average epoch duration: 2.2091987 minutes
+00:26:47.722 [main] INFO  org.deeplearning4j.earlystopping.trainer.BaseEarlyStoppingTrainer - Completed training epoch 38
+00:27:07.407 [main] INFO  org.deeplearning4j.earlystopping.trainer.BaseEarlyStoppingTrainer - Score at epoch 38: 0.028718674568171645
+00:27:36.032 [main] INFO  org.deeplearning4j.optimize.listeners.ScoreIterationListener - Score at iteration 5300 is 3.440262807998806E-4
+00:28:18.764 [main] INFO  org.deeplearning4j.optimize.listeners.ScoreIterationListener - Score at iteration 5350 is 3.271391324233264E-5
+00:28:54.128 [main] INFO  com.mtheory7.listener.ProgressEpochListener - 40.0% complete - Hours remaining to max epoch (est): 2.206638 - Average epoch duration: 2.2066379 minutes
+00:28:54.128 [main] INFO  org.deeplearning4j.earlystopping.trainer.BaseEarlyStoppingTrainer - Completed training epoch 39
+00:29:11.493 [main] INFO  org.deeplearning4j.earlystopping.trainer.BaseEarlyStoppingTrainer - Score at epoch 39: 0.025937920895253323
+00:29:12.286 [main] INFO  org.deeplearning4j.optimize.listeners.ScoreIterationListener - Score at iteration 5400 is 4.018948820885271E-4
+00:29:53.019 [main] INFO  org.deeplearning4j.optimize.listeners.ScoreIterationListener - Score at iteration 5450 is 1.6891330233193003E-5
+00:30:39.822 [main] INFO  org.deeplearning4j.optimize.listeners.ScoreIterationListener - Score at iteration 5500 is 0.022945530712604523
+00:31:10.951 [main] INFO  com.mtheory7.listener.ProgressEpochListener - 41.0% complete - Hours remaining to max epoch (est): 2.1716292 - Average epoch duration: 2.2084365 minutes
+00:31:10.951 [main] INFO  org.deeplearning4j.earlystopping.trainer.BaseEarlyStoppingTrainer - Completed training epoch 40
+00:31:28.847 [main] INFO  org.deeplearning4j.earlystopping.trainer.BaseEarlyStoppingTrainer - Score at epoch 40: 0.07797820054368643
+00:31:42.381 [main] INFO  org.deeplearning4j.optimize.listeners.ScoreIterationListener - Score at iteration 5550 is 2.5853593251667917E-4
+00:32:27.227 [main] INFO  org.deeplearning4j.optimize.listeners.ScoreIterationListener - Score at iteration 5600 is 6.309814052656293E-4
+00:33:09.394 [main] INFO  org.deeplearning4j.optimize.listeners.ScoreIterationListener - Score at iteration 5650 is 1.1085566075053066E-4
+00:33:23.075 [main] INFO  com.mtheory7.listener.ProgressEpochListener - 42.0% complete - Hours remaining to max epoch (est): 2.1346755 - Average epoch duration: 2.2082849 minutes
+00:33:23.075 [main] INFO  org.deeplearning4j.earlystopping.trainer.BaseEarlyStoppingTrainer - Completed training epoch 41
+00:33:40.417 [main] INFO  org.deeplearning4j.earlystopping.trainer.BaseEarlyStoppingTrainer - Score at epoch 41: 0.032718007028208186
+00:34:06.936 [main] INFO  org.deeplearning4j.optimize.listeners.ScoreIterationListener - Score at iteration 5700 is 3.9040911360643804E-5
+00:34:53.785 [main] INFO  org.deeplearning4j.optimize.listeners.ScoreIterationListener - Score at iteration 5750 is 6.022592424415052E-5
+00:35:36.679 [main] INFO  org.deeplearning4j.optimize.listeners.ScoreIterationListener - Score at iteration 5800 is 1.0177906005992554E-5
+00:35:40.310 [main] INFO  com.mtheory7.listener.ProgressEpochListener - 43.0% complete - Hours remaining to max epoch (est): 2.0996149 - Average epoch duration: 2.2101214 minutes
+00:35:40.310 [main] INFO  org.deeplearning4j.earlystopping.trainer.BaseEarlyStoppingTrainer - Completed training epoch 42
+00:35:56.933 [main] INFO  org.deeplearning4j.earlystopping.trainer.BaseEarlyStoppingTrainer - Score at epoch 42: 0.021783412551347404
+00:36:33.502 [main] INFO  org.deeplearning4j.optimize.listeners.ScoreIterationListener - Score at iteration 5850 is 2.367564447922632E-4
+00:37:20.414 [main] INFO  org.deeplearning4j.optimize.listeners.ScoreIterationListener - Score at iteration 5900 is 3.318072995170951E-4
+00:37:55.739 [main] INFO  com.mtheory7.listener.ProgressEpochListener - 44.0% complete - Hours remaining to max epoch (est): 2.0637774 - Average epoch duration: 2.2111902 minutes
+00:37:55.739 [main] INFO  org.deeplearning4j.earlystopping.trainer.BaseEarlyStoppingTrainer - Completed training epoch 43
+00:38:18.131 [main] INFO  org.deeplearning4j.earlystopping.trainer.BaseEarlyStoppingTrainer - Score at epoch 43: 0.020879125015764187
+00:38:28.265 [main] INFO  org.deeplearning4j.optimize.listeners.ScoreIterationListener - Score at iteration 5950 is 7.301461300812662E-5
+00:39:17.676 [main] INFO  org.deeplearning4j.optimize.listeners.ScoreIterationListener - Score at iteration 6000 is 0.005645821336656809
+00:40:01.407 [main] INFO  org.deeplearning4j.optimize.listeners.ScoreIterationListener - Score at iteration 6050 is 4.127663487452082E-6
+00:40:20.705 [main] INFO  com.mtheory7.listener.ProgressEpochListener - 45.0% complete - Hours remaining to max epoch (est): 2.0310981 - Average epoch duration: 2.2157438 minutes
+00:40:20.705 [main] INFO  org.deeplearning4j.earlystopping.trainer.BaseEarlyStoppingTrainer - Completed training epoch 44
+00:40:41.106 [main] INFO  org.deeplearning4j.earlystopping.trainer.BaseEarlyStoppingTrainer - Score at epoch 44: 0.013207067127206705
+00:41:00.046 [main] INFO  org.deeplearning4j.optimize.listeners.ScoreIterationListener - Score at iteration 6100 is 8.383164822589606E-5
+00:41:47.004 [main] INFO  org.deeplearning4j.optimize.listeners.ScoreIterationListener - Score at iteration 6150 is 6.81827834341675E-4
+00:42:32.722 [main] INFO  org.deeplearning4j.optimize.listeners.ScoreIterationListener - Score at iteration 6200 is 4.883991205133498E-4
+00:42:39.775 [main] INFO  com.mtheory7.listener.ProgressEpochListener - 46.0% complete - Hours remaining to max epoch (est): 1.9961671 - Average epoch duration: 2.2179635 minutes
+00:42:39.775 [main] INFO  org.deeplearning4j.earlystopping.trainer.BaseEarlyStoppingTrainer - Completed training epoch 45
+00:42:57.449 [main] INFO  org.deeplearning4j.earlystopping.trainer.BaseEarlyStoppingTrainer - Score at epoch 45: 0.02694814018708437
+00:43:33.718 [main] INFO  org.deeplearning4j.optimize.listeners.ScoreIterationListener - Score at iteration 6250 is 2.8833972010033904E-6
+00:44:18.061 [main] INFO  org.deeplearning4j.optimize.listeners.ScoreIterationListener - Score at iteration 6300 is 6.642139051109552E-4
+00:44:50.605 [main] INFO  com.mtheory7.listener.ProgressEpochListener - 47.0% complete - Hours remaining to max epoch (est): 1.9584969 - Average epoch duration: 2.2171664 minutes
+00:44:50.605 [main] INFO  org.deeplearning4j.earlystopping.trainer.BaseEarlyStoppingTrainer - Completed training epoch 46
+00:45:11.330 [main] INFO  org.deeplearning4j.earlystopping.trainer.BaseEarlyStoppingTrainer - Score at epoch 46: 0.018118481201798688
+00:45:15.210 [main] INFO  org.deeplearning4j.optimize.listeners.ScoreIterationListener - Score at iteration 6350 is 7.182606623246102E-6
+00:46:08.445 [main] INFO  org.deeplearning4j.optimize.listeners.ScoreIterationListener - Score at iteration 6400 is 3.4727927413769066E-4
+00:46:49.201 [main] INFO  org.deeplearning4j.optimize.listeners.ScoreIterationListener - Score at iteration 6450 is 1.8770282622426748E-4
+00:47:11.306 [main] INFO  com.mtheory7.listener.ProgressEpochListener - 48.0% complete - Hours remaining to max epoch (est): 1.9238516 - Average epoch duration: 2.2198288 minutes
+00:47:11.308 [main] INFO  org.deeplearning4j.earlystopping.trainer.BaseEarlyStoppingTrainer - Completed training epoch 47
+00:47:31.968 [main] INFO  org.deeplearning4j.earlystopping.trainer.BaseEarlyStoppingTrainer - Score at epoch 47: 0.014164521925897825
+00:47:49.511 [main] INFO  org.deeplearning4j.optimize.listeners.ScoreIterationListener - Score at iteration 6500 is 4.258881672285497E-4
+00:48:42.935 [main] INFO  org.deeplearning4j.optimize.listeners.ScoreIterationListener - Score at iteration 6550 is 5.2727444563061E-4
+00:49:28.985 [main] INFO  org.deeplearning4j.optimize.listeners.ScoreIterationListener - Score at iteration 6600 is 5.721220441046171E-5
+00:49:39.526 [main] INFO  com.mtheory7.listener.ProgressEpochListener - 49.0% complete - Hours remaining to max epoch (est): 1.8912003 - Average epoch duration: 2.2249417 minutes
+00:49:39.526 [main] INFO  org.deeplearning4j.earlystopping.trainer.BaseEarlyStoppingTrainer - Completed training epoch 48
+00:49:59.539 [main] INFO  org.deeplearning4j.earlystopping.trainer.BaseEarlyStoppingTrainer - Score at epoch 48: 0.019389287834751596
+00:50:29.247 [main] INFO  org.deeplearning4j.optimize.listeners.ScoreIterationListener - Score at iteration 6650 is 1.2413375770847779E-5
+00:51:20.378 [main] INFO  org.deeplearning4j.optimize.listeners.ScoreIterationListener - Score at iteration 6700 is 7.742677553324029E-5
+00:52:02.435 [main] INFO  com.mtheory7.listener.ProgressEpochListener - 50.0% complete - Hours remaining to max epoch (est): 1.8567327 - Average epoch duration: 2.2280798 minutes
+00:52:02.436 [main] INFO  org.deeplearning4j.earlystopping.trainer.BaseEarlyStoppingTrainer - Completed training epoch 49
+00:52:25.182 [main] INFO  org.deeplearning4j.earlystopping.trainer.BaseEarlyStoppingTrainer - Score at epoch 49: 0.01983767822614146
+00:52:25.920 [main] INFO  org.deeplearning4j.optimize.listeners.ScoreIterationListener - Score at iteration 6750 is 7.227100695672561E-7
+00:53:03.937 [main] INFO  org.deeplearning4j.optimize.listeners.ScoreIterationListener - Score at iteration 6800 is 4.6657871280331165E-5
+00:53:56.996 [main] INFO  org.deeplearning4j.optimize.listeners.ScoreIterationListener - Score at iteration 6850 is 0.003089754143729806
+00:54:26.375 [main] INFO  com.mtheory7.listener.ProgressEpochListener - 51.0% complete - Hours remaining to max epoch (est): 1.8223352 - Average epoch duration: 2.2314308 minutes
+00:54:26.376 [main] INFO  org.deeplearning4j.earlystopping.trainer.BaseEarlyStoppingTrainer - Completed training epoch 50
+00:54:44.768 [main] INFO  org.deeplearning4j.earlystopping.trainer.BaseEarlyStoppingTrainer - Score at epoch 50: 0.02281296848624146
+00:54:56.882 [main] INFO  org.deeplearning4j.optimize.listeners.ScoreIterationListener - Score at iteration 6900 is 2.9299892048584297E-5
+00:55:43.540 [main] INFO  org.deeplearning4j.optimize.listeners.ScoreIterationListener - Score at iteration 6950 is 4.641781924874522E-5
+00:56:32.964 [main] INFO  org.deeplearning4j.optimize.listeners.ScoreIterationListener - Score at iteration 7000 is 2.1334004486561753E-5
+00:56:47.530 [main] INFO  com.mtheory7.listener.ProgressEpochListener - 52.0% complete - Hours remaining to max epoch (est): 1.7870084 - Average epoch duration: 2.2337606 minutes
+00:56:47.530 [main] INFO  org.deeplearning4j.earlystopping.trainer.BaseEarlyStoppingTrainer - Completed training epoch 51
+00:57:08.027 [main] INFO  org.deeplearning4j.earlystopping.trainer.BaseEarlyStoppingTrainer - Score at epoch 51: 0.025519193603830065
+00:57:32.996 [main] INFO  org.deeplearning4j.optimize.listeners.ScoreIterationListener - Score at iteration 7050 is 1.5998078742995858E-4
+00:58:19.276 [main] INFO  org.deeplearning4j.optimize.listeners.ScoreIterationListener - Score at iteration 7100 is 7.18248247721931E-6
+00:58:57.450 [main] INFO  org.deeplearning4j.optimize.listeners.ScoreIterationListener - Score at iteration 7150 is 4.464077210286632E-5
+00:59:00.928 [main] INFO  com.mtheory7.listener.ProgressEpochListener - 52.999996% complete - Hours remaining to max epoch (est): 1.7496244 - Average epoch duration: 2.2335632 minutes
+00:59:00.929 [main] INFO  org.deeplearning4j.earlystopping.trainer.BaseEarlyStoppingTrainer - Completed training epoch 52
+00:59:22.557 [main] INFO  org.deeplearning4j.earlystopping.trainer.BaseEarlyStoppingTrainer - Score at epoch 52: 0.020443163186515376
+01:00:00.944 [main] INFO  org.deeplearning4j.optimize.listeners.ScoreIterationListener - Score at iteration 7200 is 3.0995004181022523E-6
+01:00:50.373 [main] INFO  org.deeplearning4j.optimize.listeners.ScoreIterationListener - Score at iteration 7250 is 6.662386294919997E-5
+01:01:21.488 [main] INFO  com.mtheory7.listener.ProgressEpochListener - 54.000004% complete - Hours remaining to max epoch (est): 1.7139478 - Average epoch duration: 2.2355838 minutes
+01:01:21.489 [main] INFO  org.deeplearning4j.earlystopping.trainer.BaseEarlyStoppingTrainer - Completed training epoch 53
+01:01:39.844 [main] INFO  org.deeplearning4j.earlystopping.trainer.BaseEarlyStoppingTrainer - Score at epoch 53: 0.019984380017471496
+01:01:39.935 [main] INFO  org.deeplearning4j.earlystopping.trainer.BaseEarlyStoppingTrainer - Hit epoch termination condition at epoch 53. Details: ScoreImprovementEpochTerminationCondition(maxEpochsWithNoImprovement=20, minImprovement=0.0)
+01:01:40.546 [main] INFO  com.mtheory7.model.OcclupanidModelTrainer - Training complete! Termination reason: EpochTerminationCondition | Total epochs: 54 | Best epoch: 33 | Best val score: 0.0
+01:01:40.548 [main] INFO  com.mtheory7.model.OcclupanidModelTrainer - Evaluating best model on cached test set...
+01:01:53.136 [main] INFO  com.mtheory7.model.OcclupanidModelTrainer - 
+
+========================Evaluation Metrics========================
+ # of classes:    12
+ Accuracy:        0.9833
+ Precision:       0.9840
+ Recall:          0.9833
+ F1 Score:        0.9832
+Precision, recall & F1: macro-averaged (equally weighted avg. of 12 classes)
+
+
+=========================Confusion Matrix=========================
+  0  1  2  3  4  5  6  7  8  9 10 11
+-------------------------------------
+ 30  0  0  0  0  0  0  0  0  0  0  0 | 0 = AdmordorsumFloridensis
+  1 28  0  0  0  0  1  0  0  0  0  0 | 1 = AdmordorsumGrongingensis
+  0  0 30  0  0  0  0  0  0  0  0  0 | 2 = AspericardisLehmeri
+  0  0  0 30  0  0  0  0  0  0  0  0 | 3 = ConcavicepsScobifolium
+  0  0  0  0 30  0  0  0  0  0  0  0 | 4 = GenevertonicusQuimbyi
+  0  0  0  0  0 30  0  0  0  0  0  0 | 5 = NeotesseraVitripalpus
+  0  0  0  0  0  0 30  0  0  0  0  0 | 6 = PalpatophoraGlyphodorsalis
+  0  0  0  0  0  0  0 30  0  0  0  0 | 7 = PalpatophoraUtiliformis
+  0  1  0  0  0  0  0  0 29  0  0  0 | 8 = PalpatophoraUtiliformisGrandis
+  0  0  2  0  0  0  1  0  0 27  0  0 | 9 = PorrectofrontusMechadeus
+  0  0  0  0  0  0  0  0  0  0 30  0 | 10 = UnidentiaOblongaris
+  0  0  0  0  0  0  0  0  0  0  0 30 | 11 = UnidentiaObtusamaxillaAzureus
+
+Confusion matrix format: Actual (rowClass) predicted as (columnClass) N times
+==================================================================
+01:01:53.421 [main] INFO  com.mtheory7.model.OcclupanidModelTrainer - Full end-to-end model exported to: C:\Users\thesp\Code\OcclupanID\models\deeplearning4jOcclupanidModel1.5.0.zip
+01:01:53.431 [main] INFO  com.mtheory7.Main - Finished trainModelAndSave function...
+01:01:53.431 [main] INFO  com.mtheory7.Main - Starting model tests...
+01:01:53.433 [main] INFO  com.mtheory7.model.OcclupanidModelTester - Loading saved model from .zip...
+01:01:53.595 [main] INFO  com.mtheory7.model.OcclupanidModelTester - Configuring image preprocessor...
+01:01:53.597 [main] INFO  com.mtheory7.model.OcclupanidModelTester - Scanning directory: C:/Users/thesp/Code/OcclupanID/trainingData/data_resized
+01:01:53.597 [main] INFO  com.mtheory7.model.OcclupanidModelTester - Logging any images that are incorrect or less than 80% confident...
+01:03:16.328 [main] INFO  com.mtheory7.model.OcclupanidModelTester - Incorrect: File 'PXL_20261101_162304298.jpg' | Actual: 'AdmordorsumGrongingensis' | Predicted: 'PalpatophoraGlyphodorsalis' (Confidence: 86.41%)
+01:03:18.556 [main] INFO  com.mtheory7.model.OcclupanidModelTester - Correct: File 'PXL_20261101_162322873.jpg' | Actual: 'AdmordorsumGrongingensis' | Predicted: 'AdmordorsumGrongingensis' (Confidence: 68.89%)
+01:03:21.201 [main] INFO  com.mtheory7.model.OcclupanidModelTester - Incorrect: File 'PXL_20261101_162348300.jpg' | Actual: 'AdmordorsumGrongingensis' | Predicted: 'AdmordorsumFloridensis' (Confidence: 59.67%)
+01:04:05.640 [main] INFO  com.mtheory7.model.OcclupanidModelTester - Correct: File 'PXL_20261110_233736903.jpg' | Actual: 'AspericardisLehmeri' | Predicted: 'AspericardisLehmeri' (Confidence: 78.19%)
+01:07:03.243 [main] INFO  com.mtheory7.model.OcclupanidModelTester - Correct: File 'PXL_20261107_202428096.jpg' | Actual: 'PalpatophoraGlyphodorsalis' | Predicted: 'PalpatophoraGlyphodorsalis' (Confidence: 75.29%)
+01:07:32.138 [main] INFO  com.mtheory7.model.OcclupanidModelTester - Correct: File 'PXL_20261107_202903568.jpg' | Actual: 'PalpatophoraGlyphodorsalis' | Predicted: 'PalpatophoraGlyphodorsalis' (Confidence: 62.96%)
+01:07:53.658 [main] INFO  com.mtheory7.model.OcclupanidModelTester - Correct: File 'PXL_20261011_181417982.jpg' | Actual: 'PalpatophoraUtiliformis' | Predicted: 'PalpatophoraUtiliformis' (Confidence: 66.23%)
+01:08:39.850 [main] INFO  com.mtheory7.model.OcclupanidModelTester - Incorrect: File 'PXL_20261107_204020202.jpg' | Actual: 'PalpatophoraUtiliformisGrandis' | Predicted: 'AdmordorsumGrongingensis' (Confidence: 79.77%)
+01:09:49.518 [main] INFO  com.mtheory7.model.OcclupanidModelTester - Incorrect: File 'PXL_20261029_013624100.MACRO_FOCUS.jpg' | Actual: 'PorrectofrontusMechadeus' | Predicted: 'PalpatophoraGlyphodorsalis' (Confidence: 76.83%)
+01:10:04.730 [main] INFO  com.mtheory7.model.OcclupanidModelTester - Incorrect: File 'PXL_20261029_014413100.MACRO_FOCUS.jpg' | Actual: 'PorrectofrontusMechadeus' | Predicted: 'AspericardisLehmeri' (Confidence: 99.80%)
+01:10:07.377 [main] INFO  com.mtheory7.model.OcclupanidModelTester - Incorrect: File 'PXL_20261029_014434117.MACRO_FOCUS.jpg' | Actual: 'PorrectofrontusMechadeus' | Predicted: 'AspericardisLehmeri' (Confidence: 88.47%)
+01:12:16.156 [main] INFO  com.mtheory7.model.OcclupanidModelTester - Correct: File 'PXL_20261111_051316468.jpg' | Actual: 'UnidentiaObtusamaxillaAzureus' | Predicted: 'UnidentiaObtusamaxillaAzureus' (Confidence: 60.96%)
+01:12:30.812 [main] INFO  com.mtheory7.model.OcclupanidModelTester - Correct: File 'PXL_20261111_051555025.jpg' | Actual: 'UnidentiaObtusamaxillaAzureus' | Predicted: 'UnidentiaObtusamaxillaAzureus' (Confidence: 58.83%)
+01:12:33.890 [main] INFO  com.mtheory7.model.OcclupanidModelTester - Verification complete. Scanned 1800 images. Found 6 incorrect predictions.
+01:12:33.890 [main] INFO  com.mtheory7.Main - Finished testing model
+01:12:33.890 [main] INFO  com.mtheory7.Main - Program finished in 2.3602183 hours
+01:12:33.902 [Thread-7] INFO  org.deeplearning4j.ui.VertxUIServer - Deeplearning4j UI server is auto-stopping in shutdown hook.
