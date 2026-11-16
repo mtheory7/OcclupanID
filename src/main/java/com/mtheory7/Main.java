@@ -13,7 +13,7 @@ import java.time.Instant;
 
 public class Main {
     protected static final Logger log = LoggerFactory.getLogger(Main.class);
-    public static final Instant START_TIME = Instant.now();
+    private static final Instant START_TIME = Instant.now();
 
     public static void main(String[] args) throws Exception {
         if (args.length != 2 || !args[0].equals("--config")) {

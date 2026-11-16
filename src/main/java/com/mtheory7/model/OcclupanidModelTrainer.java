@@ -4,7 +4,6 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import com.mtheory7.config.OcclupanIDConfig;
 import com.mtheory7.listener.ProgressEpochListener;
 import com.mtheory7.utils.Greyscale3ChannelTransform;
-import com.mtheory7.utils.SaveImageTransform;
 import org.datavec.api.io.filters.BalancedPathFilter;
 import org.datavec.api.io.labels.ParentPathLabelGenerator;
 import org.datavec.api.split.FileSplit;
@@ -17,6 +16,7 @@ import org.datavec.image.transform.PipelineImageTransform;
 import org.datavec.image.transform.RotateImageTransform;
 import org.deeplearning4j.core.storage.StatsStorage;
 import org.deeplearning4j.datasets.datavec.RecordReaderDataSetIterator;
+import org.deeplearning4j.datasets.iterator.file.FileDataSetIterator;
 import org.deeplearning4j.earlystopping.EarlyStoppingConfiguration;
 import org.deeplearning4j.earlystopping.EarlyStoppingResult;
 import org.deeplearning4j.earlystopping.saver.LocalFileGraphSaver;
@@ -24,12 +24,14 @@ import org.deeplearning4j.earlystopping.scorecalc.DataSetLossCalculator;
 import org.deeplearning4j.earlystopping.termination.MaxEpochsTerminationCondition;
 import org.deeplearning4j.earlystopping.termination.ScoreImprovementEpochTerminationCondition;
 import org.deeplearning4j.earlystopping.trainer.EarlyStoppingGraphTrainer;
+import org.deeplearning4j.nn.api.Layer;
 import org.deeplearning4j.nn.conf.layers.GlobalPoolingLayer;
 import org.deeplearning4j.nn.conf.layers.OutputLayer;
 import org.deeplearning4j.nn.conf.layers.PoolingType;
 import org.deeplearning4j.nn.graph.ComputationGraph;
 import org.deeplearning4j.nn.transferlearning.FineTuneConfiguration;
 import org.deeplearning4j.nn.transferlearning.TransferLearning;
+import org.deeplearning4j.nn.transferlearning.TransferLearningHelper;
 import org.deeplearning4j.optimize.listeners.ScoreIterationListener;
 import org.deeplearning4j.ui.api.UIServer;
 import org.deeplearning4j.ui.model.stats.StatsListener;
@@ -39,12 +41,16 @@ import org.deeplearning4j.zoo.model.SqueezeNet;
 import org.nd4j.common.primitives.Pair;
 import org.nd4j.evaluation.classification.Evaluation;
 import org.nd4j.linalg.activations.Activation;
+import org.nd4j.linalg.dataset.AsyncDataSetIterator;
+import org.nd4j.linalg.dataset.DataSet;
 import org.nd4j.linalg.dataset.api.iterator.DataSetIterator;
 import org.nd4j.linalg.dataset.api.preprocessor.DataNormalization;
 import org.nd4j.linalg.dataset.api.preprocessor.VGG16ImagePreProcessor;
 import org.nd4j.linalg.factory.Nd4j;
 import org.nd4j.linalg.learning.config.Adam;
 import org.nd4j.linalg.lossfunctions.LossFunctions;
+import org.nd4j.linalg.schedule.ExponentialSchedule;
+import org.nd4j.linalg.schedule.ScheduleType;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -52,7 +58,10 @@ import java.io.File;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.time.Duration;
+import java.time.Instant;
 import java.util.Arrays;
+import java.util.List;
 import java.util.Random;
 
 public class OcclupanidModelTrainer {
@@ -86,20 +95,23 @@ public class OcclupanidModelTrainer {
                 labelMaker
         );
         InputSplit[] splits = fileSplit.sample(pathFilter, 60, 20, 20);
-        InputSplit trainSplit = splits[0];
-        InputSplit valSplit = splits[1];
-        InputSplit testSplit = splits[2];
-        log.info("trainSplit.length():{} valSplit.length():{} testSplit.length():{}", trainSplit.length(), valSplit.length(), testSplit.length());
+        log.info("Image counts... trainSplit: {} | valSplit: {} | testSplit: {}", splits[0].length(), splits[1].length(), splits[2].length());
         ImageRecordReader trainRR = new ImageRecordReader(config.imageHeight, config.imageWidth, config.channels, labelMaker);
         ImageRecordReader valRR = new ImageRecordReader(config.imageHeight, config.imageWidth, config.channels, labelMaker);
         ImageRecordReader testRR = new ImageRecordReader(config.imageHeight, config.imageWidth, config.channels, labelMaker);
-        trainRR.initialize(trainSplit, trainTransform);
-        valRR.initialize(valSplit, null);
-        testRR.initialize(testSplit, null);
-        log.info("Detected training labels: {}", trainRR.getLabels());
-        DataSetIterator trainIterator = new RecordReaderDataSetIterator(trainRR, config.batchSize, 1, config.classNames.size());
-        DataSetIterator valIterator = new RecordReaderDataSetIterator(valRR, config.batchSizeValidation, 1, config.classNames.size());
-        DataSetIterator testIterator = new RecordReaderDataSetIterator(testRR, config.batchSizeValidation, 1, config.classNames.size());
+        trainRR.initialize(splits[0], trainTransform);
+        valRR.initialize(splits[1], null);
+        testRR.initialize(splits[2], null);
+        List<String> detectedLabels = trainRR.getLabels();
+        log.info("Detected training labels: {}", detectedLabels);
+        if (!detectedLabels.equals(config.classNames)) {
+            log.error("Detected folder labels {} differ from config.classNames {}", detectedLabels, config.classNames);
+            System.exit(314);
+        }
+
+        DataSetIterator trainIterator = new RecordReaderDataSetIterator(trainRR, config.batchSize, 1, detectedLabels.size());
+        DataSetIterator valIterator = new RecordReaderDataSetIterator(valRR, config.batchSizeValidation, 1, detectedLabels.size());
+        DataSetIterator testIterator = new RecordReaderDataSetIterator(testRR, config.batchSizeValidation, 1, detectedLabels.size());
 
         log.info("Preparing DataNormalization scaler...");
         DataNormalization scaler = new VGG16ImagePreProcessor();
@@ -114,6 +126,7 @@ public class OcclupanidModelTrainer {
 
         log.info("Configuring transfer learning...");
         FineTuneConfiguration fineTuneConf = new FineTuneConfiguration.Builder()
+                //.updater(new Adam(new ExponentialSchedule(ScheduleType.EPOCH, config.learningRate, 0.97)))
                 .updater(new Adam(config.learningRate))
                 //.weightDecay(config.learningWeightDecay)
                 .seed(config.seed)
@@ -131,7 +144,7 @@ public class OcclupanidModelTrainer {
                 .addLayer("predictions",
                         new OutputLayer.Builder(LossFunctions.LossFunction.NEGATIVELOGLIKELIHOOD)
                                 .nIn(512)
-                                .nOut(config.classNames.size())
+                                .nOut(detectedLabels.size())
                                 .weightInit(org.deeplearning4j.nn.weights.WeightInit.XAVIER)
                                 .activation(Activation.SOFTMAX)
                                 .build(),
@@ -139,10 +152,45 @@ public class OcclupanidModelTrainer {
                 .setOutputs("predictions")
                 .build();
 
+        log.info("Initializing TransferLearningHelper at fire7_concat...");
+        TransferLearningHelper helper = new TransferLearningHelper(model, "fire7_concat");
+        ComputationGraph unfrozenModel = helper.unfrozenGraph();
+        log.info("Unfrozen tail summary:\n{}", unfrozenModel.summary());
+
+        Path cacheRoot = Path.of(config.modelSavePath, "featurized_cache");
+        File trainCacheDir = cacheRoot.resolve("train").toFile();
+        File valCacheDir = cacheRoot.resolve("val").toFile();
+        File testCacheDir = cacheRoot.resolve("test").toFile();
+        Files.createDirectories(trainCacheDir.toPath());
+        Files.createDirectories(valCacheDir.toPath());
+        Files.createDirectories(testCacheDir.toPath());
+
+        long totalFiles = splits[0].length() + splits[1].length() + splits[2].length();
+        String cacheSignature = config.dataPath
+                + "|seed=" + config.seed
+                + "|classes=" + String.join(",", detectedLabels)
+                + "|totalFiles=" + totalFiles;
+        Instant featurizeStartTime = Instant.now();
+        featurizeToDisk(helper, trainIterator, trainCacheDir, 3, "train", cacheSignature);
+        featurizeToDisk(helper, valIterator, valCacheDir, 1, "val", cacheSignature);
+        featurizeToDisk(helper, testIterator, testCacheDir, 1, "test", cacheSignature);
+        log.info("featurizeToDisk function calls took {} hours to complete", ((float) (Duration.between(featurizeStartTime, Instant.now()).toMillis()) / 1000 / 3600));
+
+        // Release references to helper and run GC so frozen-prefix CUDA buffers are reclaimed before training
+        helper = null;
+        System.gc();
+
+        AsyncDataSetIterator cachedTrainIterator = new AsyncDataSetIterator(
+                new FileDataSetIterator(trainCacheDir, false, new Random(config.seed), config.batchSize, "bin"), 2);
+        AsyncDataSetIterator cachedValIterator = new AsyncDataSetIterator(
+                new FileDataSetIterator(valCacheDir, false, null, config.batchSizeValidation, "bin"), 2);
+        AsyncDataSetIterator cachedTestIterator = new AsyncDataSetIterator(
+                new FileDataSetIterator(testCacheDir, false, null, config.batchSizeValidation, "bin"), 2);
+
         log.info("Adding listeners to model...");
-        model.setListeners(
+        unfrozenModel.setListeners(
                 new ScoreIterationListener(50),
-                new ProgressEpochListener(config.epochMax)
+                new ProgressEpochListener(Instant.now(), config.epochMax)
         );
 
         if (config.uiStatsEnabled) {
@@ -150,7 +198,7 @@ public class OcclupanidModelTrainer {
             UIServer uiServer = UIServer.getInstance();
             StatsStorage statsStorage = new FileStatsStorage(new File(config.modelSavePath, "training_stats.dl4j"));
             uiServer.attach(statsStorage);
-            model.addListeners(new StatsListener(statsStorage));
+            unfrozenModel.addListeners(new StatsListener(statsStorage));
         }
 
         log.info("Configuring Early Stopping...");
@@ -159,29 +207,76 @@ public class OcclupanidModelTrainer {
                         new MaxEpochsTerminationCondition(config.epochMax),
                         new ScoreImprovementEpochTerminationCondition(config.epochEarlyStop)
                 )
-                .scoreCalculator(new DataSetLossCalculator(valIterator, true))
+                .scoreCalculator(new DataSetLossCalculator(cachedValIterator, true))
                 .evaluateEveryNEpochs(1)
                 .modelSaver(new LocalFileGraphSaver(modelCheckpointPath))
                 .build();
-        EarlyStoppingGraphTrainer trainer = new EarlyStoppingGraphTrainer(esConf, model, trainIterator);
 
-        log.info("Starting network training...");
+        EarlyStoppingGraphTrainer trainer = new EarlyStoppingGraphTrainer(esConf, unfrozenModel, cachedTrainIterator);
+
+        log.info("Starting featurized training...");
         EarlyStoppingResult<ComputationGraph> result = trainer.fit();
 
-        log.info("Training complete!");
-        log.info("Termination reason: {}", result.getTerminationReason());
-        log.info("Total epochs: {}", result.getTotalEpochs());
-        log.info("Best epoch number: {}", result.getBestModelEpoch());
-        log.info("Score at best epoch: {}", result.getBestModel().score());
+        ComputationGraph bestUnfrozenModel = result.getBestModel() != null ? result.getBestModel() : unfrozenModel;
+        log.info("Training complete! Termination reason: {} | Total epochs: {} | Best epoch: {} | Best val score: {}",
+                result.getTerminationReason(), result.getTotalEpochs(), result.getBestModelEpoch(), bestUnfrozenModel.score());
 
-        log.info("Evaluating best model accuracy using testing data directory...");
-        ComputationGraph bestModel = result.getBestModel();
-        Evaluation eval = bestModel.evaluate(testIterator);
+        log.info("Evaluating best model on cached test set...");
+        Evaluation eval = new Evaluation(detectedLabels);
+        bestUnfrozenModel.doEvaluation(cachedTestIterator, eval);
         log.info(eval.stats());
 
-        log.info("Saving best model...");
+        // Copy best tail weights back into the full end-to-end model for raw-image inference
+        for (Layer trainedLayer : bestUnfrozenModel.getLayers()) {
+            if (trainedLayer.numParams() > 0) {
+                String layerName = trainedLayer.conf().getLayer().getLayerName();
+                model.getLayer(layerName).setParams(trainedLayer.params().dup());
+            }
+        }
+
         File modelFile = new File(modelFileName);
-        bestModel.save(modelFile, true);
-        log.info("Model successfully exported to: {}", modelFile.getAbsolutePath());
+        model.save(modelFile, true);
+        log.info("Full end-to-end model exported to: {}", modelFile.getAbsolutePath());
+
+        cachedTrainIterator.shutdown();
+        cachedValIterator.shutdown();
+        cachedTestIterator.shutdown();
+    }
+
+    private void featurizeToDisk(TransferLearningHelper helper,
+                                 DataSetIterator sourceIterator,
+                                 File outputDir,
+                                 int passes,
+                                 String splitName,
+                                 String cacheSignature) throws IOException {
+        Path doneMarker = outputDir.toPath().resolve("featurize.done");
+        String expectedSignature = cacheSignature + "|passes=" + passes;
+
+        if (Files.exists(doneMarker) && expectedSignature.equals(Files.readString(doneMarker).trim())) {
+            log.info("Valid cache marker found in {}, skipping featurization for '{}'.", outputDir, splitName);
+            return;
+        }
+
+        // Remove any incomplete or stale .bin files before regenerating
+        File[] staleFiles = outputDir.listFiles((dir, name) -> name.endsWith(".bin"));
+        if (staleFiles != null) {
+            for (File f : staleFiles) {
+                f.delete();
+            }
+        }
+
+        log.info("Featurizing '{}' split ({} pass(es)) into {}...", splitName, passes, outputDir);
+        int batchIndex = 0;
+        for (int pass = 0; pass < passes; pass++) {
+            sourceIterator.reset();
+            while (sourceIterator.hasNext()) {
+                DataSet rawBatch = sourceIterator.next();
+                DataSet featurizedBatch = helper.featurize(rawBatch);
+                File outFile = new File(outputDir, String.format("%s_batch_%05d.bin", splitName, batchIndex++));
+                featurizedBatch.save(outFile);
+            }
+        }
+        Files.writeString(doneMarker, expectedSignature);
+        log.info("Saved {} featurized batch files for '{}'.", batchIndex, splitName);
     }
 }
