@@ -1,6 +1,6 @@
 {
-  "batchSize": 16,
-  "batchSizeValidation": 4,
+  "batchSize": 32,
+  "batchSizeValidation": 16,
   "channels": 3,
   "classNames": [
     "AdmordorsumFloridensis",
@@ -18,7 +18,7 @@
   ],
   "dataPath": "C:/Users/thesp/Code/OcclupanID/trainingData/data_resized",
   "dataPathTransformed": "C:/Users/thesp/Code/OcclupanID/trainingData/transformed",
-  "epochEarlyStop": 20,
+  "epochEarlyStop": 100,
   "epochMax": 100,
   "imageHeight": 224,
   "imageWidth": 224,

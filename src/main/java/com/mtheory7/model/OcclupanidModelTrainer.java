@@ -160,9 +160,13 @@ public class OcclupanidModelTrainer {
                 + "|totalFiles=" + totalFiles;
 
         Instant featurizeStartTime = Instant.now();
+        logMemory();
         featurizeSplitToDisk(helper, splits[0], trainCacheDir, trainTransforms, config.batchSize, config, "train", cacheSignature + "|mode=clean+crop5_grey50");
+        logMemory();
         featurizeSplitToDisk(helper, splits[1], valCacheDir, Collections.singletonList(null), config.batchSizeValidation, config, "val", cacheSignature + "|mode=clean");
+        logMemory();
         featurizeSplitToDisk(helper, splits[2], testCacheDir, Collections.singletonList(null), config.batchSizeValidation, config, "test", cacheSignature + "|mode=clean");
+        logMemory();
         log.info("featurizeSplitToDisk function calls took {} hours to complete", ((float) (Duration.between(featurizeStartTime, Instant.now()).toMillis()) / 1000 / 3600));
 
         // Release references to helper and run GC so frozen-prefix CUDA buffers are reclaimed before training
@@ -277,11 +281,18 @@ public class OcclupanidModelTrainer {
                     DataSet featurizedBatch = helper.featurize(rawBatch);
                     File outFile = new File(outputDir, String.format("%s_batch_%05d.bin", splitName, batchIndex++));
                     featurizedBatch.save(outFile);
+                    logMemory();
                 }
             }
         }
 
         Files.writeString(doneMarker, expectedSignature);
         log.info("Saved {} featurized batch files for '{}'.", batchIndex, splitName);
+    }
+
+    public void logMemory() {
+        long usedHeapMb = (Runtime.getRuntime().totalMemory() - Runtime.getRuntime().freeMemory()) / (1024 * 1024);
+        long rssMb = org.bytedeco.javacpp.Pointer.physicalBytes() / (1024 * 1024);
+        log.info("Memory usage -> JVM Heap: {} MB | Process RSS: {} MB", usedHeapMb, rssMb);
     }
 }
