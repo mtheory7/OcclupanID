@@ -134,3 +134,6 @@ Improvements to come...
 - ~~Remove hard-coded String paths to /data, /models, etc.~~
 - ~~Make JAR easily runnable using properties file or JSON configuration~~
 - ~~Support for CUDA-compatible training (for AWS, local GPUs, etc.)~~
+- ~~Improved data augmentation for training~~
+- ~~Deploy frontend~~
+- ~~Deploy backend~~
