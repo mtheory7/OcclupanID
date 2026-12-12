@@ -1,7 +1,7 @@
 # [OcclupanID](https://thespecial314.com/)
 OcclupanID is a Java based neural network designed to classify images of occlupanid by their genus/species. It uses [SqueezeNet](https://github.com/forresti/SqueezeNet) and [Deeplearning4j](https://deeplearning4j.konduit.ai/) along with (currently) [1800 images](https://github.com/mtheory7/OcclupanID/tree/main/trainingData/data_resized) (150 images for 12 classes) to train, split into 60%/20%/20% for train/validate/test respectively. Currently, the model is very accurate - validation during training reports >99% accuracy - running the final model on all 1800 images only misclassifies 3 images - training time for most recent version took ~9.50 hours to complete.
 
-The most recent training run logs look like the following. The evaluation phase at the end of training uses the last 20% of images that were never before seen during training, so should be a relatively accurate representation of the performance of the network/model.
+The most recent training run [logs](https://github.com/mtheory7/OcclupanID/tree/main/logs) look like the following. The evaluation phase at the end of training uses the last 20% of images that were never before seen during training, so should be a relatively accurate representation of the performance of the network/model.
 ```
 03:51:53.073 [main] INFO  com.mtheory7.model.OcclupanidModelTrainer - Evaluating best model accuracy using testing data directory...
 03:52:30.777 [main] INFO  com.mtheory7.model.OcclupanidModelTrainer - 
