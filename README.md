@@ -1,6 +1,37 @@
 # [OcclupanID](https://thespecial314.com/)
 OcclupanID is a Java based neural network designed to classify images of occlupanid to their genus/species. It uses [SqueezeNet](https://github.com/forresti/SqueezeNet) and [Deeplearning4j](https://deeplearning4j.konduit.ai/) along with (currently) [1800 images](https://github.com/mtheory7/OcclupanID/tree/main/trainingData/data) (150 images for 12 classes) to train, split into 60%/20%/20% for train/validate/test respectively. Currently, the model is very accurate - validation during training reports >99% accuracy - running the final model on all 1800 images only misclassifies 3 images - training time for most recent version took ~9.50 hours to complete.
 
+The most recent training run logs look like the following. The evaluation phase at the end of training uses the last 20% of images that were never before seen during training, so should be a relatively accurate representation of the performance of the network/model.
+```
+03:51:53.073 [main] INFO  com.mtheory7.model.OcclupanidModelTrainer - Evaluating best model accuracy using testing data directory...
+03:52:30.777 [main] INFO  com.mtheory7.model.OcclupanidModelTrainer - 
+
+========================Evaluation Metrics========================
+ # of classes:    12
+ Accuracy:        0.9972
+ Precision:       0.9973
+ Recall:          0.9972
+ F1 Score:        0.9972
+Precision, recall & F1: macro-averaged (equally weighted avg. of 12 classes)
+
+
+=========================Confusion Matrix=========================
+  0  1  2  3  4  5  6  7  8  9 10 11
+-------------------------------------
+ 30  0  0  0  0  0  0  0  0  0  0  0 | 0 = AdmordorsumFloridensis
+  0 30  0  0  0  0  0  0  0  0  0  0 | 1 = AdmordorsumGrongingensis
+  0  0 30  0  0  0  0  0  0  0  0  0 | 2 = AspericardisLehmeri
+  0  0  0 30  0  0  0  0  0  0  0  0 | 3 = ConcavicepsScobifolium
+  0  0  0  0 30  0  0  0  0  0  0  0 | 4 = GenevertonicusQuimbyi
+  0  0  0  0  0 30  0  0  0  0  0  0 | 5 = NeotesseraVitripalpus
+  0  0  0  0  0  0 30  0  0  0  0  0 | 6 = PalpatophoraGlyphodorsalis
+  0  0  0  0  0  0  1 29  0  0  0  0 | 7 = PalpatophoraUtiliformis
+  0  0  0  0  0  0  0  0 30  0  0  0 | 8 = PalpatophoraUtiliformisGrandis
+  0  0  0  0  0  0  0  0  0 30  0  0 | 9 = PorrectofrontusMechadeus
+  0  0  0  0  0  0  0  0  0  0 30  0 | 10 = UnidentiaOblongaris
+  0  0  0  0  0  0  0  0  0  0  0 30 | 11 = UnidentiaObtusamaxillaAzureus
+```
+
 ### Running this repository
 To use this repository, perform the following command to build a fat jar that includes all necessary libraries for executing
 
