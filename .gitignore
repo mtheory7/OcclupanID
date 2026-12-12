@@ -42,3 +42,4 @@ models/checkpoints/
 models/training_stats.dl4j
 /.idea/
 /.mvn/
+COMMANDS.txt

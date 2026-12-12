@@ -23,7 +23,7 @@
   "imageHeight": 224,
   "imageWidth": 224,
   "learningRate": 1e-4,
-  "modelSaveFile": "deeplearning4jOcclupanidModel1.4.0.zip",
+  "modelSaveFile": "deeplearning4jOcclupanidModel1.4.1.zip",
   "modelSavePath": "/home/ec2-user/OcclupanID/models",
   "seed": 12345,
   "uiStatsEnabled": false

@@ -3,18 +3,17 @@ package com.mtheory7.model;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.mtheory7.config.OcclupanIDConfig;
 import com.mtheory7.listener.ProgressEpochListener;
+import com.mtheory7.utils.BrightnessContrastTransform;
 import com.mtheory7.utils.Greyscale3ChannelTransform;
 import com.mtheory7.utils.SaveImageTransform;
+import com.mtheory7.utils.SquarePadTransform;
 import org.datavec.api.io.filters.BalancedPathFilter;
 import org.datavec.api.io.labels.ParentPathLabelGenerator;
 import org.datavec.api.split.FileSplit;
 import org.datavec.api.split.InputSplit;
 import org.datavec.image.loader.NativeImageLoader;
 import org.datavec.image.recordreader.ImageRecordReader;
-import org.datavec.image.transform.CropImageTransform;
-import org.datavec.image.transform.FlipImageTransform;
-import org.datavec.image.transform.PipelineImageTransform;
-import org.datavec.image.transform.RotateImageTransform;
+import org.datavec.image.transform.*;
 import org.deeplearning4j.core.storage.StatsStorage;
 import org.deeplearning4j.datasets.datavec.RecordReaderDataSetIterator;
 import org.deeplearning4j.earlystopping.EarlyStoppingConfiguration;
@@ -55,6 +54,8 @@ import java.nio.file.Path;
 import java.util.Arrays;
 import java.util.Random;
 
+import static org.opencv.core.Core.BORDER_REPLICATE;
+
 public class OcclupanidModelTrainer {
     protected static final Logger log = LoggerFactory.getLogger(OcclupanidModelTrainer.class);
 
@@ -69,11 +70,19 @@ public class OcclupanidModelTrainer {
         Nd4j.getMemoryManager().setAutoGcWindow(5000);
 
         log.info("Preparing PipelineImageTransform objects...");
+        Random transformRng = new Random(config.seed);
         PipelineImageTransform trainTransform = new PipelineImageTransform(Arrays.asList(
-                new Pair<>(new CropImageTransform(5), 0.5),
-                new Pair<>(new Greyscale3ChannelTransform(), 0.5),
+                // 1. 70% chance of symmetric padding up to 56px per side (keeps 224x224 centered & strictly square)
+                new Pair<>(new SquarePadTransform(transformRng, 56), 0.7),
+                // 2. Full-circle rotation (-180 to +180 deg) with edge replication (preserves square dimensions)
+                new Pair<>(new RotateImageTransform(transformRng, 180).borderMode(BORDER_REPLICATE), 0.8),
+                // 3. Horizontal and vertical flips
                 new Pair<>(new FlipImageTransform(1), 0.5),
-                new Pair<>(new RotateImageTransform(90), 0.5)
+                new Pair<>(new FlipImageTransform(0), 0.5),
+                // 4. Brightness & contrast jitter for real-world lighting/glare variance
+                new Pair<>(new BrightnessContrastTransform(transformRng, 0.25, 35.0), 0.7),
+                // 5. Shape-focused 3-channel greyscale invariance across plastic color variants
+                new Pair<>(new Greyscale3ChannelTransform(), 0.35)
                 //,new Pair<>(new SaveImageTransform(config.dataPathTransformed, "transformedImage", 500), 1.0)
         ), false);
         log.info("trainTransform object:{}", trainTransform);
